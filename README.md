@@ -1,4 +1,4 @@
-<p align="center">
+<p align="right">
 <img align="top" src="assets/intro.gif" width="100%" alt="Vasily Leshchenko — Software Engineer, Python Backend"><br>
 <img align="top" src="assets/links-b-heading.svg" width="18%" alt="Links"><a href="https://t.me/Efjke"><img align="top" src="assets/links-b-telegram.svg" width="25%" alt="Telegram — @Efjke"></a><a href="https://www.linkedin.com/in/vasily-leshchenko-754918376/"><img align="top" src="assets/links-b-linkedin.svg" width="26%" alt="LinkedIn — Vasily Leshchenko"></a><a href="mailto:goody_you@mail.ru"><img align="top" src="assets/links-b-mail.svg" width="31%" alt="Email — goody_you@mail.ru"></a><br>
 <img align="top" src="assets/stack.svg" width="100%" alt="Stack — languages, backend, data, delivery, observability and applied AI including RAG. Projects below."><br>
