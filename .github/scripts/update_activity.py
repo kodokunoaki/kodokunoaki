@@ -49,10 +49,13 @@ def render(source, days):
     pen = svg.find(".//*[@id='activity-days']")
     pen.clear()
     pen.set("id", "activity-days")
+    labels = svg.find(".//*[@id='activity-labels']")
+    labels.clear()
+    labels.set("id", "activity-labels")
     widths = {g.get("id"): int(g.get("data-advance")) for g in svg.iter() if g.get("data-advance")}
     units = int(svg.find(".//*[@id='activity-font']").get("data-units"))
     def label(value, x, y, size):
-        group = ET.SubElement(pen, f"{{{SVG}}}g", {"aria-label": value, "fill": "#171717",
+        group = ET.SubElement(labels, f"{{{SVG}}}g", {"aria-label": value, "fill": "#171717",
             "transform": f"translate({x:.2f} {y}) scale({size/units:g} {-size/units:g})"})
         advance = 0
         for ch in value:
@@ -65,14 +68,17 @@ def render(source, days):
     week_start = first - timedelta(days=(first.weekday()+1) % 7)
     for day, level in sorted(days.items()):
         col, row = divmod((day-week_start).days, 7)
-        x, y = 142 + col * 13.35, 109 + row * 13.35
+        # The marks and the paper ruling share the same one-square coordinate system.
+        x, y = 11 + col, 8 + row
         if day.day == 1:
-            label(MONTHS[day.month-1], x, 99, 13)
+            label(MONTHS[day.month-1], x * 13.35, 99, 13)
+        # A date keeps the same pencil strokes when the calendar rolls forward.
+        mark = f"#lvl-{level}-{day.toordinal() % 3}" if level else "#lvl-0"
         ET.SubElement(pen, f"{{{SVG}}}use", {"data-date": day.isoformat(), "data-level": str(level),
-            "x": f"{x:.2f}", "y": f"{y:.2f}", f"{{{XLINK}}}href": f"#lvl-{level}"})
+            "x": str(x), "y": str(y), f"{{{XLINK}}}href": mark})
     def fmt(day):
         return f"{day.day:02} {MONTHS[day.month-1]} {day.year}"
-    label(f"{fmt(first)} - {fmt(last)}", 114, 242, 14)
+    label(f"{fmt(first)} - {fmt(last)}", 114, 238.84, 14)
     svg.find(f"{{{SVG}}}title").text = "GitHub contributions for kodokunoaki"
     svg.find(f"{{{SVG}}}desc").text = (f"Public contribution levels from {first} through {last}. "
         f"{sum(level > 0 for level in days.values())} days with visible activity. "
